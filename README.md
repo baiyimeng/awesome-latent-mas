@@ -2,7 +2,7 @@
 
 A curated collection of research on **latent reasoning and state-based communication in LLM/VLM multi-agent systems**.
 
-[![Papers](https://img.shields.io/badge/papers-34-2563eb)](#papers) [![Last reviewed](https://img.shields.io/badge/last_reviewed-2026--10--21-0f766e)](#reading-the-list)
+[![Papers](https://img.shields.io/badge/papers-36-2563eb)](#papers) [![Last reviewed](https://img.shields.io/badge/last_reviewed-2026--10--21-0f766e)](#reading-the-list)
 
 **Organized by message origin:** context encoding, text generation, or direct latent generation. Embeddings, activations and KV caches describe how the message is carried.
 
@@ -161,6 +161,11 @@ The sender follows a discrete generation process, but another agent consumes sta
 
 The sender constructs new continuous messages instead of first producing their discrete textual counterparts. This includes autoregressive hidden-state or soft-embedding rollout, compression of such trajectories, and parallel continuation-state writers.
 
+- **[Selective and Hybrid-State Communication for Latent Multi-Agent Systems](https://arxiv.org/abs/2610.37779)** — **SelectKV / HyLaMAS**.<br>
+  `2026-10-27` · [NeurIPS 2026 Resource-Aware Agentic AI Workshop](https://resource-aware-workshop.github.io/) · [SelectKV code](https://github.com/mliao2710/SelectKV) · [HyLaMAS code](https://github.com/aaron-sz/HyLaMAS).<br>
+  SelectKV preserves inherited cache positions while pruning KV from newly generated latent steps. HyLaMAS transfers attention KV along with the recurrent and convolution states of Gated DeltaNet layers between agents.<br>
+  <sub>KV / recurrent and convolution states · Continuous latent steps</sub>
+
 - **[Thought Blocks: Non-Autoregressive Latent Communication for Multi-Agent Systems via Trajectory-to-State Compilation](https://arxiv.org/abs/2610.23056)** — **Thought Blocks**.<br>
   `2026-10-16` · arXiv.<br>
   Distills a latent-rollout teacher into a writer that constructs continuation KV blocks in one shot, replacing sequential message generation at inference.<br>
@@ -219,6 +224,11 @@ The sender constructs new continuous messages instead of first producing their d
 ### Analysis and Safety
 
 Audits, interpretability and safety studies of latent multi-agent interaction.
+
+- **[Latent-in-the-Middle: On the Security of Cross-Model Latent Communication in Multi-Agent Systems](https://arxiv.org/abs/2611.34278)** — **Chasm**.<br>
+  `2026-11-25` · arXiv.<br>
+  Evaluates how learned cross-model KV translation affects receiver safety and tests a receiver-side guard on transferred caches.<br>
+  <sub>Interface safety · Heterogeneous models</sub>
 
 - **[Safety of Latent Communication in Multi-Agent Systems](https://arxiv.org/abs/2609.39788)** — **Safety of Latent Communication**.<br>
   `2026-09-30` · arXiv · [Code](https://github.com/Muhammad-Huzaifaa/latent-safety).<br>

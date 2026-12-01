@@ -2,7 +2,7 @@
 
 A curated collection of research on **latent reasoning and state-based communication in LLM/VLM multi-agent systems**.
 
-[![Papers](https://img.shields.io/badge/papers-36-2563eb)](#papers) [![Last reviewed](https://img.shields.io/badge/last_reviewed-2026--10--21-0f766e)](#reading-the-list)
+[![Papers](https://img.shields.io/badge/papers-37-2563eb)](#papers) [![Last reviewed](https://img.shields.io/badge/last_reviewed-2026--10--21-0f766e)](#reading-the-list)
 
 **Organized by message origin:** context encoding, text generation, or direct latent generation. Embeddings, activations and KV caches describe how the message is carried.
 
@@ -229,6 +229,11 @@ Audits, interpretability and safety studies of latent multi-agent interaction.
   `2026-11-25` · arXiv.<br>
   Evaluates how learned cross-model KV translation affects receiver safety and tests a receiver-side guard on transferred caches.<br>
   <sub>Interface safety · Heterogeneous models</sub>
+
+- **[LatentLens: Rethinking Latent Interface in Multi-Agent Systems](https://arxiv.org/abs/2611.31582)** — **LatentLens**.<br>
+  `2026-11-23` · arXiv.<br>
+  Holds the agent scaffold fixed to isolate the effect of LatentMAS rollouts, then tests how state realignment and rollout length affect accuracy.<br>
+  <sub>Scaffold control · Interface analysis</sub>
 
 - **[Safety of Latent Communication in Multi-Agent Systems](https://arxiv.org/abs/2609.39788)** — **Safety of Latent Communication**.<br>
   `2026-09-30` · arXiv · [Code](https://github.com/Muhammad-Huzaifaa/latent-safety).<br>

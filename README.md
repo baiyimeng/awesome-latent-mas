@@ -2,7 +2,7 @@
 
 A curated collection of research on **latent reasoning and state-based communication in LLM/VLM multi-agent systems**.
 
-[![Papers](https://img.shields.io/badge/papers-37-2563eb)](#papers) [![Last reviewed](https://img.shields.io/badge/last_reviewed-2026--10--21-0f766e)](#reading-the-list)
+[![Papers](https://img.shields.io/badge/papers-41-2563eb)](#papers) [![Last reviewed](https://img.shields.io/badge/last_reviewed-2026--10--21-0f766e)](#reading-the-list)
 
 **Organized by message origin:** context encoding, text generation, or direct latent generation. Embeddings, activations and KV caches describe how the message is carried.
 
@@ -58,6 +58,11 @@ Communication methods are grouped by how the transmitted states are produced at 
 
 The sender exposes representations formed while processing available context. This includes semantic transfer and shared-context computation reuse; neither requires a new intermediate reasoning message.
 
+- **[Latent-Lens: Visual Perception in Small Language Models Through Latent Communication](https://arxiv.org/abs/2610.41751)** — **Latent-Lens**.<br>
+  `2026-10-30` · [NeurIPS 2026](https://www.microsoft.com/en-us/research/publication/latent-lens-visual-perception-in-small-language-models-through-latent-communication/).<br>
+  A vision-language sender pools hidden states across three depth bands while encoding an image and question. A learned projector supplies them as soft prefixes to a text-only receiver with attention LoRA.<br>
+  <sub>Hidden states → input embeddings · Heterogeneous VLM/SLM · Trained interface</sub>
+
 - **[Receiver-Conditioned Latent Communication gives 94% CacheBack](https://arxiv.org/abs/2609.32046)** — **CacheBack**.<br>
   `2026-09-25` · arXiv · [Code](https://github.com/agentcacheback/cacheback).<br>
   Uses a receiver’s information request to select useful positions from a sender’s existing context cache; the request and returned KV travel in opposite directions.<br>
@@ -67,6 +72,11 @@ The sender exposes representations formed while processing available context. Th
   `2026-08-20` · arXiv.<br>
   Conditions a translator on both agents’ context caches, then writes position-specific residuals into the receiver’s native KV representation.<br>
   <sub>KV · Heterogeneous models · Trained interface</sub>
+
+- **[XBridge: Entity-Grounded Latent Bridge for Heterogeneous LLM Communication](https://arxiv.org/abs/2608.11676)** — **XBridge**.<br>
+  `2026-08-12` · NeurIPS 2026 · [Code](https://github.com/WooseongYang/XBridge).<br>
+  Maps the original context into receiver-vocabulary anchors and lets the receiver query the sender’s context hidden states through trained gated cross-attention.<br>
+  <sub>Hidden states + lexical anchors · Heterogeneous models · Trained bridge</sub>
 
 - **[See What I See, Know What I Think: Dense Latent Communication Across Heterogeneous Agents](https://arxiv.org/abs/2606.13594)** — **Dense Latent Communication**.<br>
   `2026-06-11` · arXiv.<br>
@@ -122,10 +132,20 @@ The sender follows a discrete generation process, but another agent consumes sta
   Aligns hidden states accompanying a sender’s decoded tokens into a receiver-compatible soft prefix using closed-form geometry and norm calibration.<br>
   <sub>Hidden → input embeddings · Same model · Training-free</sub>
 
+- **[KV-PRM: Efficient Process Reward Modeling via KV-Cache Transfer for Multi-Agent Test-Time Scaling](https://arxiv.org/abs/2607.09153)** — **KV-PRM**.<br>
+  `2026-07-10` · NeurIPS 2026 · [Code](https://github.com/KrumperIsOK/KV-PRM).<br>
+  Scores a generator’s decoded reasoning trajectory from its existing KV cache with one verify token and a trained LoRA verifier. A separately trained adapter supports cross-architecture cache mapping in the evaluated setting.<br>
+  <sub>KV · Trained verifier · Cross-architecture adapter evaluated</sub>
+
 - **[CondenseFlow: Scalable Latent Space Collaboration via Semantic Compression for Multi-Agent Systems](https://aclanthology.org/2026.findings-acl.669/)** — **CondenseFlow**.<br>
   `2026-07 (proceedings)` · [ACL 2026 Findings](https://aclanthology.org/2026.findings-acl.669/) · [Code](https://github.com/xxy33/condenseflow).<br>
   Compresses inter-agent KV caches with learnable semantic probes. The [released generation wrapper](https://github.com/xxy33/condenseflow/blob/main/src/models/ltc_wrapper.py#L105-L127) produces discrete tokens before cache compression, so its communicated states follow a text-generation trajectory.<br>
   <sub>KV compression · Trained probes</sub>
+
+- **[Towards Direct Latent-Space Synthesis for Parallel Branches in LLM-Agent Workflows](https://arxiv.org/abs/2606.14672)** — **Parallel-Synthesis**.<br>
+  `2026-06-12` · NeurIPS 2026 · [Weights](https://huggingface.co/Graph-COM/Parallel-Synthesis-qwen3-14B).<br>
+  Transfers the KV caches of independently generated worker outputs to a synthesizer after positional re-encoding and learned cache mapping. The synthesizer uses a jointly trained LoRA adapter.<br>
+  <sub>KV · Same backbone · Trained mapper and synthesizer adapter</sub>
 
 - **[Latent-DARM: Bridging Discrete Diffusion And Autoregressive Models For Reasoning](https://arxiv.org/abs/2603.09184)** — **Latent-DARM**.<br>
   `2026-03-10` · ICLR 2026 LIT Workshop.<br>

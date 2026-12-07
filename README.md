@@ -2,7 +2,7 @@
 
 A curated collection of research on **latent reasoning and state-based communication in LLM/VLM multi-agent systems**.
 
-[![Papers](https://img.shields.io/badge/papers-41-2563eb)](#papers) [![Last reviewed](https://img.shields.io/badge/last_reviewed-2026--10--21-0f766e)](#reading-the-list)
+[![Papers](https://img.shields.io/badge/papers-42-2563eb)](#papers) [![Last reviewed](https://img.shields.io/badge/last_reviewed-2026--10--21-0f766e)](#reading-the-list)
 
 **Organized by message origin:** context encoding, text generation, or direct latent generation. Embeddings, activations and KV caches describe how the message is carried.
 
@@ -57,6 +57,11 @@ Communication methods are grouped by how the transmitted states are produced at 
 #### Context-Encoding State Transfer
 
 The sender exposes representations formed while processing available context. This includes semantic transfer and shared-context computation reuse; neither requires a new intermediate reasoning message.
+
+- **[PreLat: Prefill States as Latent Messages Between Model Families](https://arxiv.org/abs/2612.02983)** — **PreLat**.<br>
+  `2026-12-02` · arXiv.<br>
+  Compresses the sender’s question-conditioned prefill states into latent slots and maps them to soft input embeddings for a frozen receiver from another model family, without decoding a text message.<br>
+  <sub>Hidden states → input embeddings · Heterogeneous models · Trained interface</sub>
 
 - **[Latent-Lens: Visual Perception in Small Language Models Through Latent Communication](https://arxiv.org/abs/2610.41751)** — **Latent-Lens**.<br>
   `2026-10-30` · [NeurIPS 2026](https://www.microsoft.com/en-us/research/publication/latent-lens-visual-perception-in-small-language-models-through-latent-communication/).<br>

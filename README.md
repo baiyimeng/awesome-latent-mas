@@ -2,7 +2,7 @@
 
 A curated collection of research on **latent reasoning and state-based communication in LLM/VLM multi-agent systems**.
 
-[![Papers](https://img.shields.io/badge/papers-42-2563eb)](#papers) [![Last reviewed](https://img.shields.io/badge/last_reviewed-2026--10--21-0f766e)](#reading-the-list)
+[![Papers](https://img.shields.io/badge/papers-43-2563eb)](#papers) [![Last reviewed](https://img.shields.io/badge/last_reviewed-2026--10--21-0f766e)](#reading-the-list)
 
 **Organized by message origin:** context encoding, text generation, or direct latent generation. Embeddings, activations and KV caches describe how the message is carried.
 
@@ -67,6 +67,11 @@ The sender exposes representations formed while processing available context. Th
   `2026-10-30` · [NeurIPS 2026](https://www.microsoft.com/en-us/research/publication/latent-lens-visual-perception-in-small-language-models-through-latent-communication/).<br>
   A vision-language sender pools hidden states across three depth bands while encoding an image and question. A learned projector supplies them as soft prefixes to a text-only receiver with attention LoRA.<br>
   <sub>Hidden states → input embeddings · Heterogeneous VLM/SLM · Trained interface</sub>
+
+- **[LatComm: Reusable Context Compression for Latent Communication between Large Language Models](https://arxiv.org/abs/2610.26840)** — **LatComm**.<br>
+  `2026-10-19` · arXiv · [Code](https://github.com/huawei-lin/LatComm).<br>
+  A frozen encoder LLM compresses a context once, without the question, into a fixed-size packet of slots built from its token states. A different frozen receiver LLM reads the packet through gated cross-attention, so one stored packet is reused across many questions.<br>
+  <sub>Hidden states → cross-attention · Heterogeneous models · Trained interface</sub>
 
 - **[Receiver-Conditioned Latent Communication gives 94% CacheBack](https://arxiv.org/abs/2609.32046)** — **CacheBack**.<br>
   `2026-09-25` · arXiv · [Code](https://github.com/agentcacheback/cacheback).<br>

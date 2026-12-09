@@ -1,29 +1,11 @@
 # Awesome Latent Multi-Agent Systems [![Awesome](https://awesome.re/badge.svg)](https://awesome.re)
 
-A curated collection of research on **latent reasoning and state-based communication in LLM/VLM multi-agent systems**.
+Research on **latent reasoning and state-based communication in LLM/VLM multi-agent systems**, organized by where the message state comes from.
 
-[![Papers](https://img.shields.io/badge/papers-42-2563eb)](#papers) [![Last reviewed](https://img.shields.io/badge/last_reviewed-2026--10--21-0f766e)](#reading-the-list)
+[![Papers](https://img.shields.io/badge/papers-42-2563eb)](#papers) [![Last commit](https://img.shields.io/github/last-commit/baiyimeng/awesome-latent-mas/main)](https://github.com/baiyimeng/awesome-latent-mas/commits/main/)
 
-**Organized by message origin:** context encoding, text generation, or direct latent generation. Embeddings, activations and KV caches describe how the message is carried.
-
-## Contents
-
-- [Scope](#scope)
-- [Taxonomy](#taxonomy)
-- [Papers](#papers)
-  - [Communication Methods](#communication-methods)
-    - [Context-Encoding State Transfer](#context-encoding-state-transfer)
-    - [Text-Generation State Transfer](#text-generation-state-transfer)
-    - [Direct Latent-Message Generation](#direct-latent-message-generation)
-  - [Analysis and Safety](#analysis-and-safety)
-- [Tutorials and Surveys](#tutorials-and-surveys)
-- [Related Lists](#related-lists)
-
-## Scope
-
-This list covers **latent reasoning and state-based communication in LLM/VLM multi-agent systems**: agent-local continuous reasoning, cross-agent exchange of embeddings, activations and KV caches, and cross-agent state reuse. It also includes analysis, safety research and applications of these mechanisms.
-
-Systems may use shared or heterogeneous models, two or more collaborating agents, and one-way or multi-round interaction. Agent-local latent reasoning can coexist with textual communication, and inter-agent messages may combine latent states with text.
+**Contents:** [Taxonomy](#taxonomy) · [Editorial Policy](#editorial-policy) · [Quick Index](#quick-index) · [Papers](#papers) · [Tutorials and Surveys](#tutorials-and-surveys) · [Related Lists](#related-lists) · [Contributing](#contributing)  
+**Paper sections:** [Context](#context-encoding-state-transfer) · [Text](#text-generation-state-transfer) · [Direct](#direct-latent-message-generation) · [Analysis and Safety](#analysis-and-safety)
 
 ## Taxonomy
 
@@ -34,6 +16,19 @@ Systems may use shared or heterogeneous models, two or more collaborating agents
 | **Context-Encoding State Transfer** | Processing already available inputs, such as documents, observations or shared context. | C2C transfers prompt-derived KV. |
 | **Text-Generation State Transfer** | A discrete generation process that produces a plan, reply or other token trajectory. | Agent Primitives transfers KV over generated tokens. |
 | **Direct Latent-Message Generation** | Newly generated continuous positions or dedicated latent message blocks, without first generating the corresponding text. | LatentMAS transfers KV accumulated during latent rollout. |
+
+## Editorial Policy
+
+<details>
+<summary>Classification rules &amp; editorial policy</summary>
+
+### Scope
+
+This list covers **latent reasoning and state-based communication in LLM/VLM multi-agent systems**: agent-local continuous reasoning, cross-agent exchange of embeddings, activations and KV caches, and cross-agent state reuse. It also includes analysis, safety research and applications of these mechanisms.
+
+Systems may use shared or heterogeneous models, two or more collaborating agents, and one-way or multi-round interaction. Agent-local latent reasoning can coexist with textual communication, and inter-agent messages may combine latent states with text.
+
+### Classification rules
 
 **All three can use KV.** KV is a carrier, not evidence that an agent performed continuous latent reasoning. Likewise, input embeddings can carry either text-derived hidden states or directly generated latents.
 
@@ -47,7 +42,65 @@ Systems may use shared or heterogeneous models, two or more collaborating agents
 
 Entries use the **arXiv v1 submission date**, newest first within each category; a later paper version does not change that date. For non-arXiv papers, a verified acceptance date is used if available; otherwise the proceedings month is explicitly labeled. Venue names are shown only when supported by a paper, proceedings, or author source. **arXiv** means no venue is asserted here; “under review” is not acceptance.
 
-Code links point to identified implementations. Unofficial or reference implementations are labeled; a missing link means none was verified for this list. Compatibility and training tags summarize the described setup, not guarantees for arbitrary model pairs. Dates and metadata were reviewed on **2026-10-21**; summaries are editorial descriptions, not independent reproductions.
+Code links point to identified implementations. Unofficial or reference implementations are labeled; a missing link means none was verified for this list. Compatibility and training tags summarize the described setup, not guarantees for arbitrary model pairs. Dates and metadata are checked when entries are added or revised. Summaries are editorial descriptions, not independent reproductions.
+
+</details>
+
+## Quick Index
+
+<details>
+<summary>Compare papers by carrier, model compatibility, training and code</summary>
+
+Paths: **Context** = context encoding; **Text** = text generation; **Direct** = direct latent generation; **Analysis** = analysis and safety. **Yes** and **No** refer to the reported setup, **Variant** means the answer depends on the variant, and **—** means not established, not applicable, or no implementation link is listed. **Weights** are not code.
+
+<!-- paper-index:start -->
+| Paper | Path | Carrier | Heterogeneous? | Training-free? | Code |
+| :--- | :--- | :--- | :---: | :---: | :--- |
+| [PreLat](https://arxiv.org/abs/2612.02983) | Context | Hidden states → input embeddings | Yes | No | — |
+| [Latent-Lens](https://arxiv.org/abs/2610.41751) | Context | Hidden states → input embeddings | Yes | No | — |
+| [CacheBack](https://arxiv.org/abs/2609.32046) | Context | KV + text request | — | Yes | [Code](https://github.com/agentcacheback/cacheback) |
+| [XKV](https://arxiv.org/abs/2608.20617) | Context | KV | Yes | No | — |
+| [XBridge](https://arxiv.org/abs/2608.11676) | Context | Hidden states + lexical anchors | Yes | No | [Code](https://github.com/WooseongYang/XBridge) |
+| [Dense Latent Communication](https://arxiv.org/abs/2606.13594) | Context | KV | Yes | No | — |
+| [LCF / LCF-X](https://arxiv.org/abs/2605.22863) | Context | KV | Yes | No | — |
+| [LRAgent](https://arxiv.org/abs/2602.01053) | Context | KV reuse | No | — | [Code](https://github.com/hjeon2k/LRAgent) |
+| [Q-KVComm](https://arxiv.org/abs/2512.17914) | Context | KV + text | — | Yes | — |
+| [KVCOMM (Ye et al.)](https://arxiv.org/abs/2510.12872) | Context | KV reuse | — | Yes | [Code](https://github.com/FastMAS/KVCOMM) |
+| [C2C](https://arxiv.org/abs/2510.03215) | Context | KV | Yes | No | [Code](https://github.com/thu-nics/C2C) |
+| [KVComm (Shi et al.)](https://arxiv.org/abs/2510.03346) | Context | KV | No | Yes | [Code](https://github.com/Zephyroam/KVComm) |
+| [AC](https://arxiv.org/abs/2501.14082) | Context | Activation | — | Variant | — |
+| [DroidSpeak](https://arxiv.org/abs/2411.02820) | Context | KV reuse | No | — | — |
+| [StateBridge](https://arxiv.org/abs/2608.13317) | Text | Hidden states → input embeddings | No | Yes | [Code](https://github.com/YanwenPneg/StateBridge) |
+| [KV-PRM](https://arxiv.org/abs/2607.09153) | Text | KV | Variant | No | [Code](https://github.com/KrumperIsOK/KV-PRM) |
+| [CondenseFlow](https://aclanthology.org/2026.findings-acl.669/) | Text | KV compression | — | No | [Code](https://github.com/xxy33/condenseflow) |
+| [Parallel-Synthesis](https://arxiv.org/abs/2606.14672) | Text | KV | No | No | [Weights](https://huggingface.co/Graph-COM/Parallel-Synthesis-qwen3-14B) |
+| [Latent-DARM](https://arxiv.org/abs/2603.09184) | Text | Hidden states → input embeddings | Yes | No | — |
+| [RelayCaching](https://arxiv.org/abs/2603.13289) | Text | KV reuse | — | Yes | [Code](https://github.com/YingshengGeng/RelayCaching) |
+| [Agent Primitives](https://arxiv.org/abs/2602.03695) | Text | KV | No | Yes | [Reference](https://github.com/haibojin001/AgentPrimitives) |
+| [Interlat](https://arxiv.org/abs/2511.09149) | Text | Hidden states → input embeddings | — | No | [Code](https://github.com/XiaoDu-flying/Interlat) |
+| [ThoughtComm](https://arxiv.org/abs/2510.20733) | Text | Structured latents + text | — | No | [Unofficial](https://github.com/AUMEZAK/thoughtcomm) |
+| [SDE](https://arxiv.org/abs/2506.19209) | Text | Hidden-state deltas + text | No | Yes | [Code](https://github.com/LittleDinoC/StateDelta) |
+| [SelectKV / HyLaMAS](https://arxiv.org/abs/2610.37779) | Direct | KV / recurrent and convolution states | No | Yes | [SelectKV code](https://github.com/mliao2710/SelectKV) / [HyLaMAS code](https://github.com/aaron-sz/HyLaMAS) |
+| [Thought Blocks](https://arxiv.org/abs/2610.23056) | Direct | KV blocks | — | No | — |
+| [KITE](https://arxiv.org/abs/2610.08820) | Direct | Key-layer KV | — | Yes | — |
+| [LaMAR](https://doi.org/10.1145/3832783.3837423) | Direct | KV + text bridge | No | — | — |
+| [LatentDx](https://arxiv.org/abs/2606.13945) | Direct | KV / input embeddings | Variant | No | [Code](https://github.com/AlexandreWANG915/LatentDx) |
+| [HyLaT](https://arxiv.org/abs/2605.25421) | Direct | Latent embeddings + text | Variant | No | [Code](https://github.com/xymou/hylat) |
+| [RecursiveMAS](https://arxiv.org/abs/2604.25917) | Direct | Hidden states → input embeddings | Yes | No | [Code](https://github.com/RecursiveMAS/RecursiveMAS) |
+| [DiffMAS](https://arxiv.org/abs/2604.21794) | Direct | Latent KV trace | — | No | — |
+| [Less Latent / OBF](https://arxiv.org/abs/2604.13349) | Direct | KV compression | — | Yes | [Code](https://github.com/markli404/When-Less-Latent-Leads-to-Better-Relay) |
+| [Vision Wormhole](https://arxiv.org/abs/2602.15382) | Direct | Latent → image-token inputs | Yes | No | — |
+| [LatentMAS](https://arxiv.org/abs/2511.20639) | Direct | KV / input embeddings | No | Yes | [Code](https://github.com/Gen-Verse/LatentMAS) |
+| [CIPHER](https://arxiv.org/abs/2310.06272) | Direct | Soft embeddings | — | Yes | [Unofficial](https://github.com/chaudatascience/cipher_multiagent_debate) |
+| [Chasm](https://arxiv.org/abs/2611.34278) | Analysis | KV | Yes | No | — |
+| [LatentLens](https://arxiv.org/abs/2611.31582) | Analysis | — | — | — | — |
+| [Safety of Latent Communication](https://arxiv.org/abs/2609.39788) | Analysis | Latent link | — | No | [Code](https://github.com/Muhammad-Huzaifaa/latent-safety) |
+| [Beyond the Transcript / VLA](https://arxiv.org/abs/2608.19161) | Analysis | — | — | — | — |
+| [When Does Latent Communication Pay?](https://arxiv.org/abs/2608.04893) | Analysis | KV | — | — | — |
+| [Do Latent Channels Actually Communicate?](https://arxiv.org/abs/2607.26773) | Analysis | — | — | — | — |
+<!-- paper-index:end -->
+
+</details>
 
 ## Papers
 

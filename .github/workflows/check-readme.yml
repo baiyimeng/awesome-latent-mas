@@ -1,0 +1,30 @@
+name: Check README
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  readme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Check pull request Markdown without executing its checker
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          git show HEAD^1:.github/scripts/check_readme.py > "$RUNNER_TEMP/check_readme.py"
+          python3 -I "$RUNNER_TEMP/check_readme.py"
+      - name: Check README and public links
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: python3 -I .github/scripts/check_readme.py --external

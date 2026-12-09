@@ -4,12 +4,12 @@ Research on **latent reasoning and state-based communication in LLM/VLM multi-ag
 
 [![Papers](https://img.shields.io/badge/papers-42-2563eb)](#papers) [![Last commit](https://img.shields.io/github/last-commit/baiyimeng/awesome-latent-mas/main)](https://github.com/baiyimeng/awesome-latent-mas/commits/main/)
 
-**Contents:** [Taxonomy](#taxonomy) · [Editorial Policy](#editorial-policy) · [Quick Index](#quick-index) · [Papers](#papers) · [Tutorials and Surveys](#tutorials-and-surveys) · [Related Lists](#related-lists) · [Contributing](#contributing)  
+**Contents:** [Taxonomy](#taxonomy) · [Quick Index](#quick-index) · [Papers](#papers) · [Tutorials and Surveys](#tutorials-and-surveys) · [Related Lists](#related-lists) · [Editorial Policy](#editorial-policy) · [Contributing](#contributing)  
 **Paper sections:** [Context](#context-encoding-state-transfer) · [Text](#text-generation-state-transfer) · [Direct](#direct-latent-message-generation) · [Analysis and Safety](#analysis-and-safety)
 
 ## Taxonomy
 
-![Three communication paths: context encoding, text generation, and direct latent-message generation. Any path can transfer KV; a KV cache does not identify how the state was produced.](assets/communication-paths.svg)
+![Three inference-time communication paths: context encoding, text generation, and direct latent-message generation.](assets/communication-paths.svg)
 
 | Category | Where do the transmitted states come from? | Representative comparison |
 | :--- | :--- | :--- |
@@ -17,41 +17,12 @@ Research on **latent reasoning and state-based communication in LLM/VLM multi-ag
 | **Text-Generation State Transfer** | A discrete generation process that produces a plan, reply or other token trajectory. | Agent Primitives transfers KV over generated tokens. |
 | **Direct Latent-Message Generation** | Newly generated continuous positions or dedicated latent message blocks, without first generating the corresponding text. | LatentMAS transfers KV accumulated during latent rollout. |
 
-## Editorial Policy
-
-<details>
-<summary>Classification rules &amp; editorial policy</summary>
-
-### Scope
-
-This list covers **latent reasoning and state-based communication in LLM/VLM multi-agent systems**: agent-local continuous reasoning, cross-agent exchange of embeddings, activations and KV caches, and cross-agent state reuse. It also includes analysis, safety research and applications of these mechanisms.
-
-Systems may use shared or heterogeneous models, two or more collaborating agents, and one-way or multi-round interaction. Agent-local latent reasoning can coexist with textual communication, and inter-agent messages may combine latent states with text.
-
-### Classification rules
-
-**All three can use KV.** KV is a carrier, not evidence that an agent performed continuous latent reasoning. Likewise, input embeddings can carry either text-derived hidden states or directly generated latents.
-
-- **Classify inference, not supervision.** Text used to train a latent sender does not make its inference-time messages text-generated.
-- **Separate variants.** Interlat's base protocol and compressed sender follow different paths. A mixed cache can contain prompt, text and latent positions; its entry identifies the distinguishing mechanism.
-- **Keep independent attributes separate.** Carrier, accompanying text, model compatibility and training are properties of a method, not competing categories. “Hybrid” refers to the inter-agent message, not merely textual questions and final answers.
-- **Reuse follows its source.** Generic shared-context caching is listed under context encoding; reuse specifically of an upstream decoding trajectory is listed under text generation. Context reuse can also apply to earlier agents' textual messages.
-- **Compression preserves provenance.** Pooling or quantizing an existing cache does not by itself turn context encoding into direct latent generation. A writer trained to synthesize new continuation states, such as Thought Blocks, is listed under direct generation.
-
-### Reading the List
-
-Entries use the **arXiv v1 submission date**, newest first within each category; a later paper version does not change that date. For non-arXiv papers, a verified acceptance date is used if available; otherwise the proceedings month is explicitly labeled. Venue names are shown only when supported by a paper, proceedings, or author source. **arXiv** means no venue is asserted here; “under review” is not acceptance.
-
-Code links point to identified implementations. Unofficial or reference implementations are labeled; a missing link means none was verified for this list. Compatibility and training tags summarize the described setup, not guarantees for arbitrary model pairs. Dates and metadata are checked when entries are added or revised. Summaries are editorial descriptions, not independent reproductions.
-
-</details>
-
 ## Quick Index
 
 <details>
 <summary>Compare papers by carrier, model compatibility, training and code</summary>
 
-Paths: **Context** = context encoding; **Text** = text generation; **Direct** = direct latent generation; **Analysis** = analysis and safety. **Yes** and **No** refer to the reported setup, **Variant** means the answer depends on the variant, and **—** means not established, not applicable, or no implementation link is listed. **Weights** are not code.
+Paths: **Context** (context encoding), **Text** (text generation), **Direct** (direct latent generation), and **Analysis** (analysis & safety). **Variant** indicates variant-dependent behavior; **—** marks unspecified or not applicable fields.
 
 <!-- paper-index:start -->
 | Paper | Path | Carrier | Heterogeneous? | Training-free? | Code |
@@ -104,11 +75,9 @@ Paths: **Context** = context encoding; **Text** = text generation; **Direct** = 
 
 ## Papers
 
-### Communication Methods
+Communication methods are grouped by how the transmitted states are produced at inference time, followed by analysis and safety studies.
 
-Communication methods are grouped by how the transmitted states are produced at inference time.
-
-#### Context-Encoding State Transfer
+### Context-Encoding State Transfer
 
 The sender exposes representations formed while processing available context. This includes semantic transfer and shared-context computation reuse; neither requires a new intermediate reasoning message.
 
@@ -164,7 +133,7 @@ The sender exposes representations formed while processing available context. Th
 
 - **[Cache-to-Cache: Direct Semantic Communication Between Large Language Models](https://arxiv.org/abs/2510.03215)** — **C2C**.<br>
   `2025-10-03` · ICLR 2026 · [Code](https://github.com/thu-nics/C2C).<br>
-  Projects and fuses prompt-derived KV caches across models; the main interface uses aligned inputs, with an agentic-flow extension in Appendix A.5.3.<br>
+  Projects and fuses prompt-derived KV caches across models; the main interface uses aligned inputs, with an agentic-flow extension.<br>
   <sub>KV · Heterogeneous models · Trained interface</sub>
 
 - **[KVComm: Enabling Efficient LLM Communication through Selective KV Sharing](https://arxiv.org/abs/2510.03346)** — **KVComm (Shi et al.)**.<br>
@@ -182,9 +151,9 @@ The sender exposes representations formed while processing available context. Th
   Reuses shared-context KV across model variants with selective layer recomputation; its MetaGPT evaluation demonstrates reuse in a coder–tester workflow. Published as *DroidSpeak: KV Cache Sharing Across Fine-tuned Model Variants*.<br>
   <sub>KV reuse · Same architecture, different weights</sub>
 
-#### Text-Generation State Transfer
+### Text-Generation State Transfer
 
-The sender follows a discrete generation process, but another agent consumes states associated with that process. This covers hidden-state messages, state-delta side channels, and decoding-to-prefill KV reuse. Discrete diffusion planning is labeled explicitly rather than treated as continuous latent rollout.
+The sender follows a discrete generation process, while another agent consumes states from that trajectory—including hidden-state messages, state-delta side channels, decoding-to-prefill KV reuse, and discrete diffusion planning.
 
 - **[StateBridge: Training-free Hidden-state Alignment for Latent Communication in LLM Multi-Agent Systems](https://arxiv.org/abs/2608.13317)** — **StateBridge**.<br>
   `2026-08-13` · COLM 2026 · [Code](https://github.com/YanwenPneg/StateBridge).<br>
@@ -193,8 +162,8 @@ The sender follows a discrete generation process, but another agent consumes sta
 
 - **[KV-PRM: Efficient Process Reward Modeling via KV-Cache Transfer for Multi-Agent Test-Time Scaling](https://arxiv.org/abs/2607.09153)** — **KV-PRM**.<br>
   `2026-07-10` · NeurIPS 2026 · [Code](https://github.com/KrumperIsOK/KV-PRM).<br>
-  Scores a generator’s decoded reasoning trajectory from its existing KV cache with one verify token and a trained LoRA verifier. A separately trained adapter supports cross-architecture cache mapping in the evaluated setting.<br>
-  <sub>KV · Trained verifier · Cross-architecture adapter evaluated</sub>
+  Scores a generator’s decoded reasoning trajectory from its existing KV cache with one verify token and a trained LoRA verifier, with a separately trained adapter for cross-architecture cache mapping.<br>
+  <sub>KV · Trained verifier · Cross-architecture adapter</sub>
 
 - **[CondenseFlow: Scalable Latent Space Collaboration via Semantic Compression for Multi-Agent Systems](https://aclanthology.org/2026.findings-acl.669/)** — **CondenseFlow**.<br>
   `2026-07 (proceedings)` · [ACL 2026 Findings](https://aclanthology.org/2026.findings-acl.669/) · [Code](https://github.com/xxy33/condenseflow).<br>
@@ -218,12 +187,12 @@ The sender follows a discrete generation process, but another agent consumes sta
 
 - **[Agent Primitives: Reusable Latent Building Blocks for Multi-Agent Systems](https://arxiv.org/abs/2602.03695)** — **Agent Primitives**.<br>
   `2026-02-03` · [ICML 2026](https://dream.ischool.illinois.edu/blogs/agent_primitives.html) · [Reference implementation](https://github.com/haibojin001/AgentPrimitives).<br>
-  Builds reusable review, voting and planning operators around KV transfer. The communication mechanism in Section 3.1 passes caches over the prompt and autoregressively generated token sequence.<br>
+  Builds reusable review, voting and planning operators around KV transfer, passing caches over the prompt and autoregressively generated token sequence.<br>
   <sub>KV · Same model · Training-free</sub>
 
 - **[Enabling Agents to Communicate Entirely in Latent Space](https://arxiv.org/abs/2511.09149)** — **Interlat**.<br>
   `2025-11-12` · ACL 2026 · [Code](https://github.com/XiaoDu-flying/Interlat).<br>
-  Passes plan-generation hidden states to an actor through a trained adapter; the compressed variant in Section 4 instead generates a short continuous latent message directly.<br>
+  Passes plan-generation hidden states to an actor through a trained adapter; its compressed variant instead generates a short continuous latent message directly.<br>
   <sub>Hidden → input embeddings · Trained interface / models</sub>
 
 - **[Thought Communication in Multiagent Collaboration](https://arxiv.org/abs/2510.20733)** — **ThoughtComm**.<br>
@@ -236,7 +205,7 @@ The sender follows a discrete generation process, but another agent consumes sta
   Augments a generated text message with token-wise hidden-state changes, exposing information from the sender’s discrete decoding trajectory.<br>
   <sub>Hidden-state deltas + text · Same model · Training-free</sub>
 
-#### Direct Latent-Message Generation
+### Direct Latent-Message Generation
 
 The sender constructs new continuous messages instead of first producing their discrete textual counterparts. This includes autoregressive hidden-state or soft-embedding rollout, compression of such trajectories, and parallel continuation-state writers.
 
@@ -257,7 +226,7 @@ The sender constructs new continuous messages instead of first producing their d
 
 - **[LaMAR: Latent Multi-agent Collaboration via KV-Cache Communication for Automated Program Repair](https://doi.org/10.1145/3832783.3837423)** — **LaMAR**.<br>
   `2026-06-18 (accepted)` · [ASE 2026 Research Papers](https://conf.researchr.org/details/ase-2026/ase-2026-research-track/127/LaMAR-Latent-Multi-agent-Collaboration-via-KV-Cache-Communication-for-Automated-Prog).<br>
-  Generates continuous latent states through hidden-state feedback and transfers the resulting KV within bug-analysis and repair chains. A text report bridges the chains by default, with direct KV transfer as an alternative (Definition 3.2; Sections 4.2–4.3).<br>
+  Generates continuous latent states through hidden-state feedback and transfers the resulting KV within bug-analysis and repair chains, using a text bridge by default or direct KV transfer.<br>
   <sub>KV + text bridge · Same model · Continuous latent steps</sub>
 
 - **[LatentDx: Latent Multi-Agent Communication for Cross-Hospital Rare-Disease Diagnosis](https://arxiv.org/abs/2606.13945)** — **LatentDx**.<br>
@@ -346,6 +315,33 @@ Audits, interpretability and safety studies of latent multi-agent interaction.
 - [Awesome Latent Space](https://github.com/xlyu0106/Awesome-Latent-Space) — Broader research on latent-space reasoning and communication.
 - [Awesome Latent CoT](https://github.com/EIT-NLP/Awesome-Latent-CoT) — Continuous and latent chain-of-thought research, including single-agent methods outside this list's scope.
 - [Awesome LLM](https://github.com/Hannibal046/Awesome-LLM) — General LLM papers and resources.
+
+## Editorial Policy
+
+<details>
+<summary>Scope, classification rules &amp; reading the list</summary>
+
+### Scope
+
+This list covers **latent reasoning and state-based communication in LLM/VLM multi-agent systems**: agent-local continuous reasoning, cross-agent exchange of embeddings, activations and KV caches, and cross-agent state reuse. It also includes analysis, safety research and applications of these mechanisms.
+
+Systems may use shared or heterogeneous models, two or more collaborating agents, and one-way or multi-round interaction. Agent-local latent reasoning can coexist with textual communication, and inter-agent messages may combine latent states with text.
+
+### Classification rules
+
+**All three can use KV.** KV is a carrier, not evidence that an agent performed continuous latent reasoning. Likewise, input embeddings can carry either text-derived hidden states or directly generated latents.
+
+- **Classify inference, not supervision.** Text used to train a latent sender does not make its inference-time messages text-generated.
+- **Separate variants.** Interlat's base protocol and compressed sender follow different paths. A mixed cache can contain prompt, text and latent positions; its entry identifies the distinguishing mechanism.
+- **Keep independent attributes separate.** Carrier, accompanying text, model compatibility and training are properties of a method, not competing categories. “Hybrid” refers to the inter-agent message, not merely textual questions and final answers.
+- **Reuse follows its source.** Generic shared-context caching is listed under context encoding; reuse specifically of an upstream decoding trajectory is listed under text generation. Context reuse can also apply to earlier agents' textual messages.
+- **Compression preserves provenance.** Pooling or quantizing an existing cache does not by itself turn context encoding into direct latent generation. A writer trained to synthesize new continuation states, such as Thought Blocks, is listed under direct generation.
+
+### Reading the List
+
+Entries are sorted newest-first within each category by **arXiv v1 submission date** (or acceptance/proceedings date for non-arXiv papers). Venues are shown once accepted; otherwise `arXiv` is listed. Official code links are preferred, and unofficial or reference implementations are labeled explicitly.
+
+</details>
 
 ## Contributing
 

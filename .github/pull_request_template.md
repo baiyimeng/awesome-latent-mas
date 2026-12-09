@@ -10,7 +10,7 @@
 
 - [ ] The change follows [CONTRIBUTING.md](../CONTRIBUTING.md).
 - [ ] The paper has a substantive multi-agent and latent mechanism, or analyzes one.
-- [ ] Classification follows inference-time state origin; variants and uncertainty are explicit.
-- [ ] Date, venue and implementation links are supported by primary sources.
+- [ ] Classification follows inference-time state origin, with variants noted clearly.
+- [ ] Date, venue and implementation links are verified.
 - [ ] The entry is unique, correctly ordered, and the paper count is updated if needed.
 - [ ] Links and the rendered Markdown have been checked.

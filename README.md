@@ -16,6 +16,7 @@ A curated collection of research on **latent reasoning and state-based communica
     - [Text-Generation State Transfer](#text-generation-state-transfer)
     - [Direct Latent-Message Generation](#direct-latent-message-generation)
   - [Analysis and Safety](#analysis-and-safety)
+- [Tutorials and Surveys](#tutorials-and-surveys)
 - [Related Lists](#related-lists)
 
 ## Scope
@@ -279,6 +280,13 @@ Audits, interpretability and safety studies of latent multi-agent interaction.
   `2026-07-29` · arXiv.<br>
   Uses controlled message substitutions to separate the effect of receiving a message, its example-specific content, and the contribution of another agent.<br>
   <sub>Causal audit</sub>
+
+## Tutorials and Surveys
+
+- **[Towards The Science of Multi-Agent Communication](https://xuanwang91.github.io/2026-12-09-neurips26-tutorial)**.<br>
+  `2026-12-09` · NeurIPS 2026 tutorial · Yi Fang, Yu Zhang and Xuan Wang.<br>
+  Separates communication format from message content and compares channels by bandwidth, computational cost, robustness, generalization and interpretability.<br>
+  [LLM communication slides](https://drive.google.com/file/d/1rcw8jFUIaOKcPWW3lyWuDMXcc_okPjTK/view?usp=sharing) · [Evaluation and reliability slides](https://drive.google.com/file/d/1y-KkBViQy0v4zzi-3-toD_D-N7n_Vkcw/view?usp=sharing) · [Companion survey](https://yifang99.github.io/Towards-The-Science-of-Agent-Communication/)
 
 ## Related Lists
 

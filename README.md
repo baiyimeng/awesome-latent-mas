@@ -94,7 +94,7 @@ Paths: **Context** = context encoding; **Text** = text generation; **Direct** = 
 | [CIPHER](https://arxiv.org/abs/2310.06272) | Direct | Soft embeddings | — | Yes | [Unofficial](https://github.com/chaudatascience/cipher_multiagent_debate) |
 | [Chasm](https://arxiv.org/abs/2611.34278) | Analysis | KV | Yes | No | — |
 | [LatentLens](https://arxiv.org/abs/2611.31582) | Analysis | — | — | — | — |
-| [Safety of Latent Communication](https://arxiv.org/abs/2609.39788) | Analysis | Latent link | — | No | [Code](https://github.com/Muhammad-Huzaifaa/latent-safety) |
+| [Safety of Latent Communication](https://arxiv.org/abs/2609.39788) | Analysis | Latent link | — | No | — |
 | [Beyond the Transcript / VLA](https://arxiv.org/abs/2608.19161) | Analysis | — | — | — | — |
 | [When Does Latent Communication Pay?](https://arxiv.org/abs/2608.04893) | Analysis | KV | — | — | — |
 | [Do Latent Channels Actually Communicate?](https://arxiv.org/abs/2607.26773) | Analysis | — | — | — | — |
@@ -315,7 +315,7 @@ Audits, interpretability and safety studies of latent multi-agent interaction.
   <sub>Scaffold control · Interface analysis</sub>
 
 - **[Safety of Latent Communication in Multi-Agent Systems](https://arxiv.org/abs/2609.39788)** — **Safety of Latent Communication**.<br>
-  `2026-09-30` · arXiv · [Code](https://github.com/Muhammad-Huzaifaa/latent-safety).<br>
+  `2026-09-30` · arXiv.<br>
   Studies how trainable latent links affect frozen agents’ safety, including link-level attacks, optimization and repair.<br>
   <sub>Interface safety</sub>
 

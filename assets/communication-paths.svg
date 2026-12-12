@@ -1,190 +1,99 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="412" viewBox="0 0 1040 412">
-  <rect width="1040" height="412" fill="#FFFFFF"/>
-
-
-  <text x="28" y="28" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#64748B" letter-spacing="0.06em">PATH</text>
-  <text x="268" y="28" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#64748B" letter-spacing="0.06em">SENDER</text>
-  <text x="729.0" y="28" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#64748B" letter-spacing="0.06em" text-anchor="middle">TRANSFERRED STATE</text>
-  <text x="929.0" y="28" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#64748B" letter-spacing="0.06em" text-anchor="middle">RECEIVER</text>
-  <line x1="24" y1="40" x2="1016" y2="40" stroke="#E2E8F0" stroke-width="1.2"/>
-
-<line x1="24" y1="164" x2="606" y2="164" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4"/>
-<line x1="24" y1="284" x2="606" y2="284" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4"/>
-<g transform="translate(30.2,84.2) scale(1.150)">
-      <path d="M6 3h8l4 4v14a1.5 1.5 0 0 1-1.5 1.5h-10.5A1.5 1.5 0 0 1 4.5 21V4.5A1.5 1.5 0 0 1 6 3z" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.7" stroke-linejoin="round"/>
-      <path d="M14 3v4h4" fill="none" stroke="#1D4ED8" stroke-width="1.7" stroke-linejoin="round"/>
-      <line x1="8" y1="11" x2="15" y2="11" stroke="#1D4ED8" stroke-width="1.6" stroke-linecap="round"/>
-      <line x1="8" y1="14.5" x2="15" y2="14.5" stroke="#1D4ED8" stroke-width="1.6" stroke-linecap="round"/>
-      <line x1="8" y1="18" x2="12.5" y2="18" stroke="#1D4ED8" stroke-width="1.6" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="300" viewBox="0 0 880 300" role="img" aria-labelledby="title desc">
+  <title id="title">Three ways to build a KV message</title>
+  <desc id="desc">C2C encodes existing input. Agent Primitives decodes discrete tokens. LatentMAS generates continuous states one at a time and Thought Blocks writes them in parallel. All four examples transfer KV caches.</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+    .paper { fill: #f7f9fc; }
+    .rule { stroke: #d9e0ea; }
+    .ink { fill: #18263b; font-size: 18px; font-weight: 600; }
+    .note { fill: #50617a; font-size: 16px; }
+    .context { color: #2361be; }
+    .text { color: #ab490c; }
+    .direct { color: #077664; }
+    .path { font-weight: 700; font-size: 22px; fill: currentColor; }
+    .flow { stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .solid { fill: currentColor; }
+    .wash { fill: currentColor; fill-opacity: .08; stroke: currentColor; stroke-width: 1.6; }
+    .token { fill: currentColor; font-size: 16px; font-weight: 600; text-anchor: middle; }
+    .cache { color: #394c68; }
+    @media (prefers-color-scheme: dark) {
+      .paper { fill: #151c26; }
+      .rule { stroke: #303c4b; }
+      .ink { fill: #edf2f9; }
+      .note { fill: #b0bfd3; }
+      .context { color: #80b5ff; }
+      .text { color: #ffae73; }
+      .direct { color: #56d6be; }
+      .cache { color: #c4d2e6; }
+    }
+  </style>
+  <rect class="paper" width="880" height="300" rx="14"/>
+  <path class="rule" d="M24 78H568 M24 150H568 M172 222H568"/>
+  <g class="context">
+    <rect class="solid" x="24" y="26" width="4" height="32" rx="2"/>
+    <text class="path" x="44" y="49">Context</text>
+    <g class="wash">
+      <rect x="172" y="26" width="42" height="32" rx="5"/>
+      <rect x="220" y="26" width="42" height="32" rx="5"/>
+      <rect x="268" y="26" width="42" height="32" rx="5"/>
     </g>
-
-  <text x="68" y="96" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#0F172A">Context-Encoding</text>
-  <text x="68" y="115" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#475569">C2C · KVComm · XBridge</text>
-
-
-      <rect x="268" y="98" width="38" height="28" rx="4" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.3"/>
-      <text x="287" y="116" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#475569" text-anchor="middle">x₁</text>
-      <rect x="268" y="70" width="38" height="22" rx="3" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.4"/>
-      <text x="287" y="85" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">h/KV</text>
-    
-
-      <rect x="312" y="98" width="38" height="28" rx="4" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.3"/>
-      <text x="331" y="116" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#475569" text-anchor="middle">x₂</text>
-      <rect x="312" y="70" width="38" height="22" rx="3" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.4"/>
-      <text x="331" y="85" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">h/KV</text>
-    
-
-      <rect x="356" y="98" width="38" height="28" rx="4" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.3"/>
-      <text x="375" y="116" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#475569" text-anchor="middle">x₃</text>
-      <rect x="356" y="70" width="38" height="22" rx="3" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.4"/>
-      <text x="375" y="85" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">h/KV</text>
-    
-
-      <rect x="400" y="98" width="38" height="28" rx="4" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.3"/>
-      <text x="419" y="116" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#475569" text-anchor="middle">x₄</text>
-      <rect x="400" y="70" width="38" height="22" rx="3" fill="#EFF6FF" stroke="#1D4ED8" stroke-width="1.4"/>
-      <text x="419" y="85" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1D4ED8" text-anchor="middle">h/KV</text>
-    
-<text x="353" y="143" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#64748B" text-anchor="middle">Existing context (prefill only)</text>
-
-  <rect x="460" y="90" width="128" height="34" rx="4" fill="none" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 3"/>
-  <text x="524" y="111" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#64748B" text-anchor="middle">No new rollout</text>
-
-
-  <path d="M 438 81 L 598 81 C 632 81, 626 190, 661 190" fill="none" stroke="#1D4ED8" stroke-width="2"/>
-  <polygon points="666.0,190.0 658.5,193.6 658.5,186.4" fill="#1D4ED8"/>
-  <text x="524" y="73" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#1D4ED8" text-anchor="middle">Encoded states</text>
-
-<g transform="translate(30.2,204.2) scale(1.150)">
-      <path d="M4.5 5.5A2.5 2.5 0 0 1 7 3h10a2.5 2.5 0 0 1 2.5 2.5v8A2.5 2.5 0 0 1 17 16H10l-4.5 3.5V16H7a2.5 2.5 0 0 1-2.5-2.5z" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.7" stroke-linejoin="round"/>
-      <line x1="8.2" y1="8.2" x2="15.8" y2="8.2" stroke="#C2410C" stroke-width="1.6" stroke-linecap="round"/>
-      <line x1="8.2" y1="11.6" x2="13.2" y2="11.6" stroke="#C2410C" stroke-width="1.6" stroke-linecap="round"/>
+    <g class="token">
+      <text x="193" y="48">x₁</text>
+      <text x="241" y="48">x₂</text>
+      <text x="289" y="48">x₃</text>
     </g>
-
-  <text x="68" y="216" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#0F172A">Text-Generation</text>
-  <text x="68" y="235" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#475569">Agent Primitives · SDE</text>
-
-
-      <rect x="268" y="218" width="38" height="28" rx="4" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.3"/>
-      <text x="287" y="236" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#475569" text-anchor="middle">x₁</text>
-    
-
-      <rect x="312" y="218" width="38" height="28" rx="4" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.3"/>
-      <text x="331" y="236" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#475569" text-anchor="middle">x₂</text>
-    
-<text x="309" y="263" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#64748B" text-anchor="middle">Context</text>
-
-  <line x1="354" y1="232" x2="372" y2="232" stroke="#475569" stroke-width="1.5"/>
-  <polygon points="377.0,232.0 371.0,234.9 371.0,229.1" fill="#475569"/>
-
-
-      <rect x="382" y="218" width="42" height="28" rx="4" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.5"/>
-      <text x="403" y="236" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#C2410C" text-anchor="middle">t₁</text>
-      <rect x="382" y="190" width="42" height="22" rx="3" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.4"/>
-      <text x="403" y="205" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#C2410C" text-anchor="middle">h/KV</text>
-    
-
-          <line x1="426" y1="232" x2="434" y2="232" stroke="#C2410C" stroke-width="1.4"/>
-          <polygon points="438.0,232.0 432.8,234.5 432.8,229.5" fill="#C2410C"/>
-        
-
-      <rect x="440" y="218" width="42" height="28" rx="4" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.5"/>
-      <text x="461" y="236" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#C2410C" text-anchor="middle">t₂</text>
-      <rect x="440" y="190" width="42" height="22" rx="3" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.4"/>
-      <text x="461" y="205" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#C2410C" text-anchor="middle">h/KV</text>
-    
-
-          <line x1="484" y1="232" x2="492" y2="232" stroke="#C2410C" stroke-width="1.4"/>
-          <polygon points="496.0,232.0 490.8,234.5 490.8,229.5" fill="#C2410C"/>
-        
-
-      <rect x="498" y="218" width="42" height="28" rx="4" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.5"/>
-      <text x="519" y="236" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#C2410C" text-anchor="middle">t₃</text>
-      <rect x="498" y="190" width="42" height="22" rx="3" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.4"/>
-      <text x="519" y="205" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#C2410C" text-anchor="middle">h/KV</text>
-    
-<text x="461" y="263" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#C2410C" text-anchor="middle">Discrete token trajectory</text>
-
-  <path d="M 540 201 L 604 201 C 630 201, 630 217, 661 217" fill="none" stroke="#C2410C" stroke-width="2"/>
-  <polygon points="666.0,217.0 658.5,220.6 658.5,213.4" fill="#C2410C"/>
-  <text x="598" y="193" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#C2410C" text-anchor="middle">Trajectory states</text>
-
-<g transform="translate(30.2,324.2) scale(1.150)">
-      <circle cx="12" cy="12" r="9.2" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.7"/>
-      <path d="M6.2 12c1.4-4 3.2-4 4.6 0s3.2 4 4.6 0c.6-1.7 1.3-2.6 2.4-2.6" fill="none" stroke="#0F766E" stroke-width="1.9" stroke-linecap="round"/>
-      <circle cx="17.8" cy="9.4" r="1.35" fill="#0F766E"/>
+    <text class="ink" x="348" y="37">Encode existing input</text>
+    <text class="note" x="348" y="59">C2C</text>
+    <path class="flow" d="M574 42H602Q619 42 632 63L656 103Q667 121 685 121H709m-7-5 7 5-7 5"/>
+  </g>
+  <g class="text">
+    <rect class="solid" x="24" y="98" width="4" height="32" rx="2"/>
+    <text class="path" x="44" y="121">Text</text>
+    <g class="wash">
+      <rect x="172" y="98" width="34" height="32" rx="5"/>
+      <rect x="224" y="98" width="34" height="32" rx="5"/>
+      <rect x="276" y="98" width="34" height="32" rx="5"/>
     </g>
-
-  <text x="68" y="336" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#0F172A">Direct Latent-Message</text>
-  <text x="68" y="355" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#475569">LatentMAS · Thought Blocks</text>
-
-
-      <rect x="268" y="338" width="38" height="28" rx="4" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.3"/>
-      <text x="287" y="356" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#475569" text-anchor="middle">x₁</text>
-    
-
-      <rect x="312" y="338" width="38" height="28" rx="4" fill="#F1F5F9" stroke="#94A3B8" stroke-width="1.3"/>
-      <text x="331" y="356" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#475569" text-anchor="middle">x₂</text>
-    
-<text x="309" y="383" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" fill="#64748B" text-anchor="middle">Context</text>
-
-  <line x1="354" y1="352" x2="372" y2="352" stroke="#475569" stroke-width="1.5"/>
-  <polygon points="377.0,352.0 371.0,354.9 371.0,349.1" fill="#475569"/>
-
-<rect x="382" y="328" width="158" height="40" rx="20" fill="#F0FDFA" stroke="#0F766E" stroke-width="1.6"/>
-
-      <circle cx="412" cy="348" r="13" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.5"/>
-      <text x="412" y="352.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">z₁</text>
-    
-
-          <path d="M 425 342 Q 436.5 332 446 341" fill="none" stroke="#0F766E" stroke-width="1.4"/>
-          <polygon points="448.0,343.0 443.0,342.2 445.5,338.6" fill="#0F766E"/>
-        
-
-      <circle cx="461" cy="348" r="13" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.5"/>
-      <text x="461" y="352.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">z₂</text>
-    
-
-          <path d="M 474 342 Q 485.5 332 495 341" fill="none" stroke="#0F766E" stroke-width="1.4"/>
-          <polygon points="497.0,343.0 492.0,342.2 494.5,338.6" fill="#0F766E"/>
-        
-
-      <circle cx="510" cy="348" r="13" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.5"/>
-      <text x="510" y="352.5" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#FFFFFF" text-anchor="middle">z₃</text>
-    
-<text x="461" y="383" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F766E" text-anchor="middle">Continuous latent rollout (no text)</text>
-
-  <path d="M 540 348 L 608 348 C 638 348, 632 244, 661 244" fill="none" stroke="#0F766E" stroke-width="2"/>
-  <polygon points="666.0,244.0 658.5,247.6 658.5,240.4" fill="#0F766E"/>
-  <text x="577" y="338" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#0F766E" text-anchor="middle">Latent states</text>
-
-<rect x="668" y="166" width="122" height="102" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.6"/>
-<g transform="translate(716.0,180.0) scale(1.080)">
-      <polygon points="12,3 21,7.5 12,12 3,7.5" fill="#E2E8F0" stroke="#1E293B" stroke-width="1.7" stroke-linejoin="round"/>
-      <polyline points="3,12 12,16.5 21,12" fill="none" stroke="#1E293B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-      <polyline points="3,16.5 12,21 21,16.5" fill="none" stroke="#1E293B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <g class="token">
+      <text x="189" y="120">t₁</text>
+      <text x="241" y="120">t₂</text>
+      <text x="293" y="120">t₃</text>
     </g>
-
-  <text x="729.0" y="225" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="middle">KV · Hidden</text>
-  <text x="729.0" y="242" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0F172A" text-anchor="middle">Embeddings</text>
-
-
-  <line x1="790" y1="217" x2="834" y2="217" stroke="#334155" stroke-width="2"/>
-  <polygon points="840.0,217.0 832.5,220.6 832.5,213.4" fill="#334155"/>
-
-<rect x="842" y="152" width="174" height="130" rx="8" fill="#FFFFFF" stroke="#1E293B" stroke-width="1.7"/>
-<g transform="translate(911.6,170.6) scale(1.450)">
-      <line x1="12" y1="2.5" x2="12" y2="6" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"/>
-      <circle cx="12" cy="2" r="1.5" fill="#1D4ED8"/>
-      <rect x="4" y="6" width="16" height="13" rx="3.5" fill="#F1F5F9" stroke="#0F172A" stroke-width="1.8"/>
-      <line x1="2" y1="11.5" x2="4" y2="11.5" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"/>
-      <line x1="20" y1="11.5" x2="22" y2="11.5" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round"/>
-      <circle cx="9.2" cy="11.8" r="1.45" fill="#1D4ED8"/>
-      <circle cx="14.8" cy="11.8" r="1.45" fill="#1D4ED8"/>
-      <line x1="9" y1="15.8" x2="15" y2="15.8" stroke="#0F172A" stroke-width="1.6" stroke-linecap="round"/>
+    <path class="flow" d="M210 114H220m-4-4 4 4-4 4 M262 114H272m-4-4 4 4-4 4"/>
+    <text class="ink" x="348" y="109">Decode discrete tokens</text>
+    <text class="note" x="348" y="131">Agent Primitives</text>
+    <path class="flow" d="M574 114H603C638 114 646 150 682 150H709m-7-5 7 5-7 5"/>
+  </g>
+  <g class="direct">
+    <rect class="solid" x="24" y="170" width="4" height="104" rx="2"/>
+    <text class="path" x="44" y="229">Direct</text>
+    <g class="wash">
+      <circle cx="189" cy="186" r="17"/>
+      <circle cx="241" cy="186" r="17"/>
+      <circle cx="293" cy="186" r="17"/>
+      <rect x="172" y="240" width="138" height="36" rx="9"/>
     </g>
-
-  <text x="929.0" y="228" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="700" fill="#0F172A" text-anchor="middle">Receiver Agent</text>
-  <text x="929.0" y="250" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#475569" text-anchor="middle">Read state &amp; reason</text>
-
+    <g class="token">
+      <text x="189" y="192">z₁</text>
+      <text x="241" y="192">z₂</text>
+      <text x="293" y="192">z₃</text>
+      <text x="195" y="264">z₁</text>
+      <text x="241" y="264">z₂</text>
+      <text x="287" y="264">z₃</text>
+    </g>
+    <path class="flow" d="M210 186H220m-4-4 4 4-4 4 M262 186H272m-4-4 4 4-4 4 M218 248V268 M264 248V268"/>
+    <text class="ink" x="348" y="181">Generate latent steps</text>
+    <text class="note" x="348" y="203">LatentMAS</text>
+    <text class="ink" x="348" y="253">Write a block in parallel</text>
+    <text class="note" x="348" y="275">Thought Blocks</text>
+    <path class="flow" d="M574 186H588C606 186 609 212 630 212 M574 258H588C607 258 607 212 630 212H633C659 212 660 179 687 179H709m-7-5 7 5-7 5"/>
+  </g>
+  <g class="cache" text-anchor="middle">
+    <g class="flow">
+      <path class="wash" d="m752 117 36-15 36 15-36 15Z"/>
+      <path d="m752 126 36 15 36-15 M752 135l36 15 36-15"/>
+    </g>
+    <text class="ink" x="788" y="176">KV cache</text>
+    <text class="note" x="788" y="198">to receiver</text>
+  </g>
 </svg>

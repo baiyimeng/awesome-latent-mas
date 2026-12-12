@@ -2,7 +2,7 @@
 
 Research on **latent reasoning and state-based communication in LLM/VLM multi-agent systems**, organized by where the message state comes from.
 
-[![Papers](https://img.shields.io/badge/papers-43-2563eb)](#papers) [![Last commit](https://img.shields.io/github/last-commit/baiyimeng/awesome-latent-mas/main)](https://github.com/baiyimeng/awesome-latent-mas/commits/main/)
+[![Papers](https://img.shields.io/badge/papers-44-2563eb)](#papers) [![Last commit](https://img.shields.io/github/last-commit/baiyimeng/awesome-latent-mas/main)](https://github.com/baiyimeng/awesome-latent-mas/commits/main/)
 
 **Contents:** [Taxonomy](#taxonomy) · [Quick Index](#quick-index) · [Papers](#papers) · [Tutorials and Surveys](#tutorials-and-surveys) · [Related Lists](#related-lists) · [Editorial Policy](#editorial-policy) · [Contributing](#contributing)  
 **Paper sections:** [Context](#context-encoding-state-transfer) · [Text](#text-generation-state-transfer) · [Direct](#direct-latent-message-generation) · [Analysis and Safety](#analysis-and-safety)
@@ -27,6 +27,7 @@ Paths: **Context** (context encoding), **Text** (text generation), **Direct** (d
 <!-- paper-index:start -->
 | Paper | Path | Carrier | Heterogeneous? | Training-free? | Code |
 | :--- | :--- | :--- | :---: | :---: | :--- |
+| [Thinking is Talking](https://arxiv.org/abs/2612.16395) | Context | Recurrent hidden states | No | Yes | — |
 | [Universal Neuralese](https://arxiv.org/abs/2612.08683) | Context | Hidden states → KV (+ copied text) | Yes | No | [Code](https://github.com/Ayan-Bandyopadhyay/neuralese-swarms) |
 | [PreLat](https://arxiv.org/abs/2612.02983) | Context | Hidden states → input embeddings | Yes | No | — |
 | [Latent-Lens](https://arxiv.org/abs/2610.41751) | Context | Hidden states → input embeddings | Yes | No | — |
@@ -81,6 +82,11 @@ Communication methods are grouped by how the transmitted states are produced at 
 ### Context-Encoding State Transfer
 
 The sender exposes representations formed while processing available context. This includes semantic transfer and shared-context computation reuse; neither requires a new intermediate reasoning message.
+
+- **[Thinking is Talking: Looped Transformers Natively Support Latent Communication](https://arxiv.org/abs/2612.16395)** — **Thinking is Talking**.<br>
+  `2026-12-10` · arXiv.<br>
+  Transplants recurrent hidden states from original prompt positions between instances of the same frozen model. A separate variant transfers states from generated reasoning.<br>
+  <sub>Recurrent hidden states · Same model · Training-free</sub>
 
 - **[Universal Neuralese: Cross-Family KV-Cache Communication for Multi-Agent LLM Swarms](https://arxiv.org/abs/2612.08683)** — **Universal Neuralese**.<br>
   `2026-12-05` · arXiv · [Code](https://github.com/Ayan-Bandyopadhyay/neuralese-swarms).<br>

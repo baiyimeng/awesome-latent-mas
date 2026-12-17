@@ -2,7 +2,7 @@
 
 Papers on **latent reasoning and communication** in multi-agent systems built with LLMs and VLMs.
 
-[![Papers](https://img.shields.io/badge/papers-44-2563eb)](#papers) [![Last commit](https://img.shields.io/github/last-commit/baiyimeng/awesome-latent-mas/main)](https://github.com/baiyimeng/awesome-latent-mas/commits/main/)
+[![Papers](https://img.shields.io/badge/papers-45-2563eb)](#papers) [![Last commit](https://img.shields.io/github/last-commit/baiyimeng/awesome-latent-mas/main)](https://github.com/baiyimeng/awesome-latent-mas/commits/main/)
 
 [Taxonomy](#taxonomy) · [Quick index](#quick-index) · [Papers](#papers) · [Analysis and safety](#analysis-and-safety) · [Resources](#resources) · [Contributing](#contributing)
 
@@ -72,6 +72,7 @@ In **Path**, `/` separates variants and `+` combines sources. **Models** shows t
 
 | Study | System or interface | Research question | Code |
 | :--- | :--- | :--- | :--- |
+| [AgentEcho](https://arxiv.org/abs/2612.24280) | Verbatim text, summaries, same-model KV, LatentMAS | Does sending only evidence the receiver lacks improve text and latent relays? | [Code](https://github.com/EonHao/AgentEcho) |
 | [CHASM](https://arxiv.org/abs/2611.34278) | Cross-model KV | Does a cache handoff change safety behavior? | — |
 | [LatentLens (audit)](https://arxiv.org/abs/2611.31582) | LatentMAS | What does the latent interface add to the agent prompts? | — |
 | [Safety of Latent Communication](https://arxiv.org/abs/2609.39788) | Learned links | Can training a link change frozen agents’ safety? | [Code](https://github.com/moosec-lab/Latent-Safety) |
@@ -253,6 +254,10 @@ Newest first within each section. Dates follow the first arXiv submission unless
 ### Analysis and Safety
 
 [Control for agent prompts](https://arxiv.org/abs/2611.31582) → [Swap messages across examples](https://arxiv.org/abs/2608.04893) → [Test whether a separate sender helps](https://arxiv.org/abs/2607.26773)
+
+- **[More Agents, More Echo: Why LLM Multi-Agent Systems Overlook What Only One Agent Knows](https://arxiv.org/abs/2612.24280)**<br>
+  `2026-12-15` · arXiv · [Code](https://github.com/EonHao/AgentEcho)<br>
+  **AgentEcho** filters out facts the receiver already has before relaying text, same-model KV caches, or LatentMAS-style messages. In the synthetic Gemma relay, filtering improves both verbatim text and full KV; filtered text still scores higher.
 
 - **[Latent-in-the-Middle: On the Security of Cross-Model Latent Communication in Multi-Agent Systems](https://arxiv.org/abs/2611.34278)**<br>
   `2026-11-25` · arXiv<br>
